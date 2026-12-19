@@ -37,9 +37,11 @@ done
 echo "the monitor was checked and is up"
 
 docker compose restart app
+sleep 2
 for i in $(seq 1 60); do
   curl -fsS http://127.0.0.1:3000/health >/dev/null 2>&1 && break
   sleep 2
 done
-curl -fsS "${auth[@]}" "http://127.0.0.1:3000/api/monitors/$id" | grep -q '"name":"upcheck itself"'
+name=$(curl -fsS "${auth[@]}" "http://127.0.0.1:3000/api/monitors/$id" | node -e 'process.stdin.on("data", d => console.log(JSON.parse(d).name))')
+[ "$name" = "upcheck itself" ] || { echo "the monitor is gone after a restart"; exit 1; }
 echo "the monitor is still there after a restart, so it was saved in MongoDB"
