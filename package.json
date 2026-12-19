@@ -1,0 +1,24 @@
+{
+  "name": "upcheck",
+  "version": "1.0.0",
+  "description": "Uptime monitoring for a small team: HTTP, TCP and DNS checks, incidents, alerts and a public status page. Node.js and MongoDB.",
+  "type": "module",
+  "main": "src/server.js",
+  "bin": {
+    "upcheck-hash-password": "tools/hash-password.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test --test-reporter=spec \"test/**/*.test.js\"",
+    "demo": "node tools/demo.js",
+    "hash-password": "node tools/hash-password.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "mongodb": "^7.9.0"
+  },
+  "license": "MIT",
+  "author": "Leonard Kiprotich"
+}

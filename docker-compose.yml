@@ -1,0 +1,33 @@
+# upcheck and MongoDB. Copy .env.example to .env and fill it in first.
+services:
+  mongo:
+    image: mongo:8.0
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+      ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      API_TOKEN: ${API_TOKEN:-}
+      TIMEZONE: ${TIMEZONE:-Africa/Nairobi}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      SECURE_COOKIES: ${SECURE_COOKIES:-false}
+
+volumes:
+  mongo-data:

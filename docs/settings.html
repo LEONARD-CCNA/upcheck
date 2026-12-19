@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerts and settings | upcheck</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+
+</head>
+<body><div class="snapshot-note" role="note"><div class="wrap">A read-only copy of the upcheck demo, saved on 19 December 2026. Buttons and forms do nothing here. <a href="https://github.com/LEONARD-CCNA/upcheck">Run it yourself</a>.</div></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 17h6l3-7 4 13 3-6h6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>upcheck</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Monitors</a><a href="maintenance.html">Maintenance</a><a href="settings.html" aria-current="page">Alerts and settings</a>
+      <a href="status.html">Status page</a>
+    </nav>
+    
+  </div>
+</header>
+<main id="main" class="wrap">
+
+
+    <h1>Alerts and settings</h1>
+    
+    <section class="panel">
+      <h2>Where alerts go</h2>
+      <p class="sub">Alerts are sent when a monitor goes down (after its failed checks in a row), when it recovers, and when a certificate is about to expire.</p>
+      <p class="muted">No webhooks yet, so alerts only show here.</p>
+      <form method="post" action="#" class="form">
+        <input type="hidden" name="_csrf" value="Zz7VD2ZlYV9AuVcB24CdrdTjZ1VDusWagvKD9twnTXI">
+        <div class="row">
+          <label class="field"><span>Name</span><input name="name" required maxlength="60" placeholder="IT team on Slack"></label>
+          <label class="field"><span>Kind</span><select name="format"><option value="slack">Slack</option><option value="discord">Discord</option><option value="generic">Any JSON webhook</option></select></label>
+        </div>
+        <label class="field"><span>Webhook address</span><input name="url" type="url" required placeholder="https://hooks.slack.com/services/..."></label>
+        <label class="field"><span>Signing secret</span><input name="secret" maxlength="200" autocomplete="off"><small>Optional, for "Any JSON webhook": requests get an X-Upcheck-Signature header with an HMAC-SHA256 of the body.</small></label>
+        <button class="btn btn-primary" type="submit">Add webhook</button>
+      </form>
+    </section>
+    <section class="panel">
+      <h2>Recent alerts</h2>
+      <p class="muted">None sent yet.</p>
+    </section>
+    <section class="panel">
+      <h2>Status page</h2>
+      <form method="post" action="#" class="form">
+        <input type="hidden" name="_csrf" value="Zz7VD2ZlYV9AuVcB24CdrdTjZ1VDusWagvKD9twnTXI">
+        <label class="field"><span>Title</span><input name="title" maxlength="80" value="Duka Mtaani status"></label>
+        <button class="btn" type="submit">Save</button>
+      </form>
+      <p class="hint">The public page is at <a href="status.html">/status</a>, and as JSON at <a href="#">/api/status</a>.
+      Set API_TOKEN to turn on the monitor API.</p>
+    </section>
+</main>
+<script src="static/snapshot.js" defer></script>
+</body>
+</html>

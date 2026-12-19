@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a monitor | upcheck</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+
+</head>
+<body><div class="snapshot-note" role="note"><div class="wrap">A read-only copy of the upcheck demo, saved on 19 December 2026. Buttons and forms do nothing here. <a href="https://github.com/LEONARD-CCNA/upcheck">Run it yourself</a>.</div></div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 17h6l3-7 4 13 3-6h6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>upcheck</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Monitors</a><a href="maintenance.html">Maintenance</a><a href="settings.html">Alerts and settings</a>
+      <a href="status.html">Status page</a>
+    </nav>
+    
+  </div>
+</header>
+<main id="main" class="wrap">
+
+
+    <p class="crumbs"><a href="index.html">Monitors</a></p>
+    <h1>Add a monitor</h1>
+    
+    <form method="post" action="#" class="form" id="monitor-form">
+      <input type="hidden" name="_csrf" value="Zz7VD2ZlYV9AuVcB24CdrdTjZ1VDusWagvKD9twnTXI">
+      <label class="field"><span>Name</span><input name="name" value="" maxlength="80" required placeholder="Online shop"></label>
+      <fieldset class="field">
+        <legend>What to check</legend>
+        <div class="choices">
+          
+          <label class="choice"><input type="radio" name="type" value="http" checked><span><strong>A website or API</strong>Fetches the address and checks the answer</span></label>
+          <label class="choice"><input type="radio" name="type" value="tcp"><span><strong>A port</strong>Checks something answers, like a mail or database server</span></label>
+          <label class="choice"><input type="radio" name="type" value="dns"><span><strong>A DNS record</strong>Checks a name resolves, optionally to a given value</span></label>
+        </div>
+      </fieldset>
+      <label class="field"><span>Address</span><input name="target" value="" required placeholder="https://shop.example.co.ke  or  mail.example.co.ke:587  or  example.co.ke">
+        <small>A full web address, a host and port, or a domain name, to match what you're checking.</small></label>
+
+      <fieldset class="group" data-for="http"><legend>Website options</legend>
+        <div class="row">
+          <label class="field"><span>Accepted status codes</span><input name="expectStatus" value="200-399"><small>Like 200-399 or 200,301</small></label>
+          <label class="field"><span>Method</span><select name="method"><option selected>GET</option><option>HEAD</option></select></label>
+        </div>
+        <label class="field"><span>Text the page must contain</span><input name="keyword" value="" maxlength="200" placeholder="Add to cart"><small>Optional. Catches a page that answers 200 but shows an error.</small></label>
+        <label class="check"><input type="checkbox" name="followRedirects" checked> Follow redirects</label>
+        <label class="check"><input type="checkbox" name="ignoreTls"> Accept invalid TLS certificates <small>(only for internal test servers)</small></label>
+        <label class="field narrow-field"><span>Warn when the certificate expires within</span><input name="certWarnDays" type="number" min="1" max="90" value="14"><small>days</small></label>
+      </fieldset>
+      <fieldset class="group" data-for="dns"><legend>DNS options</legend>
+        <div class="row">
+          <label class="field"><span>Record type</span><select name="dnsType"><option selected>A</option><option>AAAA</option><option>CNAME</option><option>MX</option><option>TXT</option><option>NS</option></select></label>
+          <label class="field"><span>Expected value</span><input name="dnsExpect" value="" placeholder="196.201.214.10"><small>Optional</small></label>
+          <label class="field"><span>Ask this DNS server</span><input name="dnsServer" value="" placeholder="1.1.1.1"><small>Optional</small></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="group"><legend>Timing and alerts</legend>
+        <div class="row">
+          <label class="field"><span>Check every</span><select name="intervalSec"><option value="30">30 seconds</option><option value="60" selected>minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option><option value="600">10 minutes</option><option value="1800">30 minutes</option><option value="3600">hour</option></select></label>
+          <label class="field"><span>Give up after</span><select name="timeoutMs"><option value="2000">2 seconds</option><option value="5000">5 seconds</option><option value="10000" selected>10 seconds</option><option value="20000">20 seconds</option></select></label>
+          <label class="field"><span>Alert after</span><select name="retries"><option value="1">1 failed check</option><option value="2" selected>2 failed checks in a row</option><option value="3">3 failed checks in a row</option><option value="5">5 failed checks in a row</option></select></label>
+          <label class="field"><span>Call it slow above</span><input name="slowMs" type="number" min="0" max="30000" step="50" value="" placeholder="No limit"><small>milliseconds</small></label>
+        </div>
+        <label class="field"><span>Group</span><input name="group" value="" maxlength="60" placeholder="Website"><small>Monitors with the same group are listed together on the status page.</small></label>
+        <label class="check"><input type="checkbox" name="public" checked> Show on the public status page</label>
+      </fieldset>
+      <div class="form-foot"><button class="btn btn-primary" type="submit">Add monitor</button> <a href="index.html">Cancel</a></div>
+    </form>
+</main>
+<script src="static/snapshot.js" defer></script>
+</body>
+</html>
