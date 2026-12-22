@@ -12,6 +12,8 @@ export function alertText(event, monitor, statusUrl) {
   switch (event.type) {
     case 'down':
       return `DOWN: ${monitor.name} isn't responding (${event.message}).${where}`;
+    case 'still-down':
+      return `STILL DOWN: ${monitor.name} has been down for ${formatDuration(event.downtimeMs)} (${event.message}).${where}`;
     case 'up':
       return `RECOVERED: ${monitor.name} is back up${event.downtimeMs ? ` after ${formatDuration(event.downtimeMs)}` : ''}.${where}`;
     case 'cert':

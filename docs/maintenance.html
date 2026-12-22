@@ -8,7 +8,7 @@
 <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
 
 </head>
-<body><div class="snapshot-note" role="note"><div class="wrap">A read-only copy of the upcheck demo, saved on 19 December 2026. Buttons and forms do nothing here. <a href="https://github.com/LEONARD-CCNA/upcheck">Run it yourself</a>.</div></div>
+<body><div class="snapshot-note" role="note"><div class="wrap">A read-only copy of the upcheck demo, saved on 22 December 2026. Buttons and forms do nothing here. <a href="https://github.com/LEONARD-CCNA/upcheck">Run it yourself</a>.</div></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-in">
@@ -32,25 +32,25 @@
           <div><strong>Mail server updates</strong>
             <span>Every Sunday at 02:00, for 60 minutes</span>
             <span class="muted">Mail server</span></div>
-          <form method="post" action="#"><input type="hidden" name="_csrf" value="Zz7VD2ZlYV9AuVcB24CdrdTjZ1VDusWagvKD9twnTXI"><button class="btn btn-small" type="submit">Remove</button></form>
+          <form method="post" action="#"><input type="hidden" name="_csrf" value="HEKPG5YZtzpr9suWGGNv55foY2m1J5lx_gzypkssamo"><button class="btn btn-small" type="submit">Remove</button></form>
         </li>
         <li>
           <div><strong>Payments provider maintenance</strong>
-            <span>Mon 21 Dec, 23:00 to Tue 22 Dec, 01:00</span>
+            <span>Fri 25 Dec, 00:00 to Fri 25 Dec, 02:00</span>
             <span class="muted">Payments callback</span></div>
-          <form method="post" action="#"><input type="hidden" name="_csrf" value="Zz7VD2ZlYV9AuVcB24CdrdTjZ1VDusWagvKD9twnTXI"><button class="btn btn-small" type="submit">Remove</button></form>
+          <form method="post" action="#"><input type="hidden" name="_csrf" value="HEKPG5YZtzpr9suWGGNv55foY2m1J5lx_gzypkssamo"><button class="btn btn-small" type="submit">Remove</button></form>
         </li></ul>
     </section>
     <section class="panel">
       <h2>Plan a window</h2>
       <form method="post" action="#" class="form">
-        <input type="hidden" name="_csrf" value="Zz7VD2ZlYV9AuVcB24CdrdTjZ1VDusWagvKD9twnTXI">
+        <input type="hidden" name="_csrf" value="HEKPG5YZtzpr9suWGGNv55foY2m1J5lx_gzypkssamo">
         <label class="field"><span>What's happening</span><input name="title" maxlength="120" required value="" placeholder="Router firmware upgrade"></label>
         <fieldset class="field"><legend>When</legend>
           <label class="check"><input type="radio" name="kind" value="once" checked> Once</label>
           <div class="row">
-            <label class="field"><span>From</span><input type="datetime-local" name="startsAt" value="2026-12-19T13:33"></label>
-            <label class="field"><span>To</span><input type="datetime-local" name="endsAt" value="2026-12-19T14:33"></label>
+            <label class="field"><span>From</span><input type="datetime-local" name="startsAt" value="2026-12-22T14:23"></label>
+            <label class="field"><span>To</span><input type="datetime-local" name="endsAt" value="2026-12-22T15:23"></label>
           </div>
           <label class="check"><input type="radio" name="kind" value="weekly"> Every week</label>
           <div class="row">
@@ -61,7 +61,7 @@
         </fieldset>
         <fieldset class="field"><legend>Which monitors</legend>
           <p class="hint">Choose none for all of them.</p>
-          <div class="checklist"><label class="check"><input type="checkbox" name="monitorIds" value="d5fa6c1e768815efa7710e27"> Customer portal</label><label class="check"><input type="checkbox" name="monitorIds" value="49179e882611877aafc11c29"> Mail server</label><label class="check"><input type="checkbox" name="monitorIds" value="6068dd4851bea5c9e82eaab3"> Office VPN</label><label class="check"><input type="checkbox" name="monitorIds" value="8cdb1b3154b0f097f9d8b5ce"> Online shop</label><label class="check"><input type="checkbox" name="monitorIds" value="c75c0a3433031fba77bc402f"> Payments callback</label><label class="check"><input type="checkbox" name="monitorIds" value="43a49b14668c0a498f5d878b"> Payroll system</label><label class="check"><input type="checkbox" name="monitorIds" value="cf03b32c27a499e170fb4905"> Supplier ordering portal</label><label class="check"><input type="checkbox" name="monitorIds" value="780cc177d2364d219be35f01"> Website DNS</label></div>
+          <div class="checklist"><label class="check"><input type="checkbox" name="monitorIds" value="b63d7adb18a571d7b8b2dca4"> Customer portal</label><label class="check"><input type="checkbox" name="monitorIds" value="2e6022a57ad5dd3ce8868bdb"> Mail server</label><label class="check"><input type="checkbox" name="monitorIds" value="1760bbdb046d40fb0979eab9"> Office VPN</label><label class="check"><input type="checkbox" name="monitorIds" value="789ddc276a08f934faf3e5d4"> Online shop</label><label class="check"><input type="checkbox" name="monitorIds" value="9a12c541137004854686e4a9"> Payments callback</label><label class="check"><input type="checkbox" name="monitorIds" value="c629ab45a482bbe8cd0ef560"> Payroll system</label><label class="check"><input type="checkbox" name="monitorIds" value="05dea6467bf4664dc0db77df"> Supplier ordering portal</label><label class="check"><input type="checkbox" name="monitorIds" value="0025d7e4e132f8d1ed121972"> Website DNS</label></div>
         </fieldset>
         <button class="btn btn-primary" type="submit">Plan window</button>
       </form>

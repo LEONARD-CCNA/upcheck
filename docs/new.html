@@ -8,7 +8,7 @@
 <link rel="icon" href="static/favicon.svg" type="image/svg+xml">
 
 </head>
-<body><div class="snapshot-note" role="note"><div class="wrap">A read-only copy of the upcheck demo, saved on 19 December 2026. Buttons and forms do nothing here. <a href="https://github.com/LEONARD-CCNA/upcheck">Run it yourself</a>.</div></div>
+<body><div class="snapshot-note" role="note"><div class="wrap">A read-only copy of the upcheck demo, saved on 22 December 2026. Buttons and forms do nothing here. <a href="https://github.com/LEONARD-CCNA/upcheck">Run it yourself</a>.</div></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-in">
@@ -27,7 +27,7 @@
     <h1>Add a monitor</h1>
     
     <form method="post" action="#" class="form" id="monitor-form">
-      <input type="hidden" name="_csrf" value="Zz7VD2ZlYV9AuVcB24CdrdTjZ1VDusWagvKD9twnTXI">
+      <input type="hidden" name="_csrf" value="HEKPG5YZtzpr9suWGGNv55foY2m1J5lx_gzypkssamo">
       <label class="field"><span>Name</span><input name="name" value="" maxlength="80" required placeholder="Online shop"></label>
       <fieldset class="field">
         <legend>What to check</legend>
@@ -64,6 +64,7 @@
           <label class="field"><span>Check every</span><select name="intervalSec"><option value="30">30 seconds</option><option value="60" selected>minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option><option value="600">10 minutes</option><option value="1800">30 minutes</option><option value="3600">hour</option></select></label>
           <label class="field"><span>Give up after</span><select name="timeoutMs"><option value="2000">2 seconds</option><option value="5000">5 seconds</option><option value="10000" selected>10 seconds</option><option value="20000">20 seconds</option></select></label>
           <label class="field"><span>Alert after</span><select name="retries"><option value="1">1 failed check</option><option value="2" selected>2 failed checks in a row</option><option value="3">3 failed checks in a row</option><option value="5">5 failed checks in a row</option></select></label>
+          <label class="field"><span>Remind while it's down</span><select name="remindMin"><option value="0" selected>Never</option><option value="30">Every 30 minutes</option><option value="60">Every hour</option><option value="240">Every 4 hours</option><option value="1440">Once a day</option></select></label>
           <label class="field"><span>Call it slow above</span><input name="slowMs" type="number" min="0" max="30000" step="50" value="" placeholder="No limit"><small>milliseconds</small></label>
         </div>
         <label class="field"><span>Group</span><input name="group" value="" maxlength="60" placeholder="Website"><small>Monitors with the same group are listed together on the status page.</small></label>

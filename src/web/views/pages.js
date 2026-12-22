@@ -7,6 +7,7 @@ import { describeTarget, DNS_TYPES } from '../../monitor/validate.js';
 import { DAYS, describeWindow } from '../../monitor/maintenance.js';
 import { FORMATS } from '../../notify/webhook.js';
 
+const REMIND = [[0, 'Never'], [30, 'Every 30 minutes'], [60, 'Every hour'], [240, 'Every 4 hours'], [1440, 'Once a day']];
 const TYPE_LABEL = { http: 'HTTP', tcp: 'TCP port', dns: 'DNS' };
 
 function certCell(m) {
@@ -160,6 +161,7 @@ export function monitorForm(ctx, { m = null, values = {}, error = null }) {
           <label class="field"><span>Check every</span><select name="intervalSec">${[[30, '30 seconds'], [60, 'minute'], [120, '2 minutes'], [300, '5 minutes'], [600, '10 minutes'], [1800, '30 minutes'], [3600, 'hour']].map(([s, l]) => html`<option value="${s}"${sel(v.intervalSec, s)}>${l}</option>`)}</select></label>
           <label class="field"><span>Give up after</span><select name="timeoutMs">${[[2000, '2 seconds'], [5000, '5 seconds'], [10000, '10 seconds'], [20000, '20 seconds']].map(([s, l]) => html`<option value="${s}"${sel(v.timeoutMs, s)}>${l}</option>`)}</select></label>
           <label class="field"><span>Alert after</span><select name="retries">${[1, 2, 3, 5].map((n) => html`<option value="${n}"${sel(v.retries, n)}>${n === 1 ? '1 failed check' : `${n} failed checks in a row`}</option>`)}</select></label>
+          <label class="field"><span>Remind while it's down</span><select name="remindMin">${REMIND.map(([n, text]) => html`<option value="${n}"${sel(v.remindMin ?? 0, n)}>${text}</option>`)}</select></label>
           <label class="field"><span>Call it slow above</span><input name="slowMs" type="number" min="0" max="30000" step="50" value="${v.slowMs ?? ''}" placeholder="No limit"><small>milliseconds</small></label>
         </div>
         <label class="field"><span>Group</span><input name="group" value="${v.group ?? ''}" maxlength="60" placeholder="Website"><small>Monitors with the same group are listed together on the status page.</small></label>

@@ -15,6 +15,18 @@ before(async () => {
     if (req.url === '/ok') return res.end('<h1>Welcome to the shop</h1>');
     if (req.url === '/slow') return setTimeout(() => res.end('late'), 300);
     if (req.url === '/hang') return undefined; // never answers
+    if (req.url === '/drip') { // sends a little for ever, so the connection is never idle
+      res.write('<p>');
+      const t = setInterval(() => res.write('.'), 40);
+      return res.on('close', () => clearInterval(t));
+    }
+    if (req.url === '/endless') { // a stream far bigger than any page
+      const chunk = Buffer.alloc(64 * 1024, 'x');
+      const more = () => { while (!res.destroyed && res.write(chunk)); };
+      res.on('drain', more);
+      return more();
+    }
+    if (req.url === '/slow-hop') return setTimeout(() => { res.writeHead(302, { location: '/slow-hop' }); res.end(); }, 120);
     if (req.url === '/broken') { res.statusCode = 503; return res.end('down'); }
     if (req.url === '/moved') { res.writeHead(301, { location: '/ok' }); return res.end(); }
     if (req.url === '/loop') { res.writeHead(302, { location: '/loop' }); return res.end(); }
@@ -105,4 +117,23 @@ test('a DNS check of a name that cannot exist fails cleanly', async () => {
   const r = await runCheck({ type: 'dns', target: 'does-not-exist.invalid', dnsType: 'A', timeoutMs: 2000 });
   assert.equal(r.ok, false);
   assert.ok(r.message.length > 0);
+});
+
+test('a server that sends a byte at a time still times out', async () => {
+  const started = Date.now();
+  const r = await runCheck(http1('/drip', { timeoutMs: 300 }));
+  assert.equal(r.ok, false);
+  assert.equal(r.message, 'Timed out');
+  assert.ok(Date.now() - started < 1500);
+});
+
+test('the timeout covers every redirect together, not each one', async () => {
+  const r = await runCheck(http1('/slow-hop', { timeoutMs: 300 }));
+  assert.equal(r.message, 'Timed out');
+});
+
+test('a huge response is judged on its first megabyte', async () => {
+  const r = await runCheck(http1('/endless', { keyword: 'xxx' }));
+  assert.equal(r.ok, true);
+  assert.equal(r.code, 200);
 });

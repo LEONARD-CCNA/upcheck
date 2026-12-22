@@ -106,3 +106,25 @@ test('the status page headline', () => {
   assert.equal(overall([STATUS.UP, STATUS.MAINTENANCE]).level, 'maintenance');
   assert.equal(overall([STATUS.PAUSED]).level, 'none');
 });
+
+test('reminders go out while an outage goes on, and stop when it ends', () => {
+  const m = { retries: 1, remindMin: 30 };
+  const min = 60_000;
+  const down = applyResult(m, initialState(), bad(), 0);
+  let state = { ...down.state, incidentId: 'i1' };
+  assert.deepEqual(applyResult(m, state, bad(), 29 * min).events, []);
+  const first = applyResult(m, state, bad(), 30 * min);
+  assert.equal(first.events[0].type, 'still-down');
+  assert.equal(first.events[0].downtimeMs, 30 * min);
+  state = first.state;
+  assert.deepEqual(applyResult(m, state, bad(), 45 * min).events, []);
+  assert.deepEqual(applyResult(m, state, bad(), 61 * min, true).events, [], 'maintenance keeps them quiet');
+  const up = applyResult(m, state, { ok: true, ms: 5, message: 'HTTP 200', certDaysLeft: null }, 50 * min);
+  assert.deepEqual(up.events.map((e) => e.type), ['up']);
+  assert.equal(up.state.alertedAt, null);
+});
+
+test('no reminders unless they were asked for', () => {
+  const state = { ...applyResult({ retries: 1 }, initialState(), bad(), 0).state, incidentId: 'i1' };
+  assert.deepEqual(applyResult({ retries: 1 }, state, bad(), 86_400_000).events, []);
+});

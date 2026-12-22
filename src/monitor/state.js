@@ -20,6 +20,7 @@ export function initialState() {
     failures: 0,
     firstFailureAt: null,
     incidentId: null,
+    alertedAt: null, // when the last down alert or reminder went out
     certDaysLeft: null,
     certWarnedAt: null,
   };
@@ -35,6 +36,7 @@ export function checkStatus(monitor, result) {
  * Applies one check result. Returns { state, events, open, close } where `open` asks for a new incident to be
  * created and `close` for the open one to be closed. Events are what alerts are sent for:
  *   { type: 'down', message }   after `retries` failures in a row (default 2), so one blip doesn't wake anyone
+ *   { type: 'still-down', downtimeMs }  every `remindMin` minutes while an outage goes on (off unless set)
  *   { type: 'up', downtimeMs }  on the first success after being down
  *   { type: 'cert', days }      when the TLS certificate is close to expiry, at most once a day
  * During maintenance, checks still run and are recorded, but no incident opens and no down alert is sent.
@@ -66,6 +68,7 @@ export function applyResult(monitor, prev, result, now, inMaintenance = false) {
       close = { id: p.incidentId, endedAt: now };
       events.push({ type: 'up', downtimeMs: p.firstFailureAt ? now - p.firstFailureAt : null, message: result.message });
       state.incidentId = null;
+      state.alertedAt = null;
     }
     set(inMaintenance ? STATUS.MAINTENANCE : checkStatus(monitor, result));
   } else {
@@ -77,6 +80,10 @@ export function applyResult(monitor, prev, result, now, inMaintenance = false) {
       if (!p.incidentId) {
         open = { startedAt: state.firstFailureAt, cause: result.message };
         events.push({ type: 'down', message: result.message, failures: state.failures });
+        state.alertedAt = now;
+      } else if (monitor.remindMin && now - (p.alertedAt ?? state.firstFailureAt) >= monitor.remindMin * 60_000) {
+        events.push({ type: 'still-down', message: result.message, downtimeMs: now - state.firstFailureAt });
+        state.alertedAt = now;
       }
       set(STATUS.DOWN);
     } else if (p.status === STATUS.PENDING || p.status === STATUS.MAINTENANCE || p.status === STATUS.PAUSED) {

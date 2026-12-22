@@ -63,8 +63,11 @@ function daysLeft(cert) {
 async function checkHttp(m, elapsed) {
   let url = new URL(m.target);
   let certDaysLeft = null;
+  // One deadline for the whole check, redirects and body included. A socket timeout alone only fires when nothing
+  // arrives at all, so a server sending a byte now and then would keep a check, and its monitor, waiting for ever.
+  const deadline = AbortSignal.timeout(m.timeoutMs || 10_000);
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-    const res = await request(url, m);
+    const res = await request(url, m, deadline);
     if (res.certDaysLeft !== null) certDaysLeft ??= res.certDaysLeft;
     const location = res.headers.location;
     if (m.followRedirects !== false && res.code >= 300 && res.code < 400 && location) {
@@ -86,12 +89,13 @@ async function checkHttp(m, elapsed) {
   return fail(elapsed(), `More than ${MAX_REDIRECTS} redirects`);
 }
 
-function request(url, m) {
+function request(url, m, deadline) {
   const lib = url.protocol === 'https:' ? https : http;
-  return new Promise((resolve, reject) => {
+  return new Promise((resolve, fail_) => {
+    const reject = (err) => fail_(deadline.aborted ? Object.assign(new Error('Timed out'), { code: 'ETIMEDOUT' }) : err);
     const req = lib.request(url, {
       method: m.method || 'GET',
-      timeout: m.timeoutMs || 10_000,
+      signal: deadline,
       headers: { 'user-agent': USER_AGENT, accept: '*/*' },
       rejectUnauthorized: !m.ignoreTls,
       agent: false,
@@ -99,19 +103,23 @@ function request(url, m) {
       const cert = res.socket.getPeerCertificate ? res.socket.getPeerCertificate() : null;
       const chunks = [];
       let size = 0;
-      res.on('data', (c) => {
-        if (size < MAX_BODY) chunks.push(c);
-        size += c.length;
-      });
-      res.on('end', () => resolve({
+      const finish = () => resolve({
         code: res.statusCode,
         headers: res.headers,
         body: m.keyword ? Buffer.concat(chunks).toString('utf8') : '',
         certDaysLeft: url.protocol === 'https:' ? daysLeft(cert) : null,
-      }));
+      });
+      res.on('data', (c) => {
+        chunks.push(c);
+        size += c.length;
+        if (size >= MAX_BODY) { // enough to judge the page by; don't download the rest of a video
+          finish();
+          req.destroy();
+        }
+      });
+      res.on('end', finish);
       res.on('error', reject);
     });
-    req.on('timeout', () => req.destroy(Object.assign(new Error('Timed out'), { code: 'ETIMEDOUT' })));
     req.on('error', reject);
     req.end();
   });

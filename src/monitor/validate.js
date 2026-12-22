@@ -27,6 +27,7 @@ export function validateMonitor(input) {
     intervalSec: int(input.intervalSec, 'The interval', 30, 3600, 60),
     timeoutMs: int(input.timeoutMs, 'The timeout', 1000, 30_000, 10_000),
     retries: int(input.retries, 'Failures before alerting', 1, 10, 2),
+    remindMin: int(input.remindMin, 'The reminder interval', 0, 1440, 0) || null,
     slowMs: int(input.slowMs, 'The slow limit', 0, 30_000, 0) || null,
     certWarnDays: int(input.certWarnDays, 'Certificate warning days', 1, 90, 14),
     public: input.public === true || input.public === 'on' || input.public === 'true',

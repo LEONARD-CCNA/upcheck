@@ -10,7 +10,7 @@ Uptime monitoring for a small business. It checks your websites, ports and DNS r
 
 - **Three kinds of check.** A website or API: the status code you expect (like `200-399` or `200,301`), optionally text the page must contain, redirects, response time and days left on the TLS certificate. A port: does something answer, like a mail or database server. A DNS record: does the name resolve, optionally to the value you expect.
 - **No false alarms from one blip.** A monitor is only called down after a number of failed checks in a row (two by default). The incident starts at the first failure, so the downtime shown is the real downtime.
-- **Alerts** go to Slack, Discord or any URL as JSON, signed with HMAC-SHA256 if you set a secret, when a monitor goes down, when it comes back (with how long it was down), and once a day while a certificate is close to expiring. Failed deliveries are retried, and every attempt is logged on the settings page.
+- **Alerts** go to Slack, Discord or any URL as JSON, signed with HMAC-SHA256 if you set a secret, when a monitor goes down, when it comes back (with how long it was down), every so often while it stays down if you ask for reminders, and once a day while a certificate is close to expiring. Failed deliveries are retried, and every attempt is logged on the settings page.
 - **Maintenance windows**, one-off or weekly ("every Sunday 02:00 for an hour"). Checks still run and are recorded, but nothing alerts, no incident opens, and that time doesn't count against uptime.
 - **A public status page** with a headline ("All systems operational"), 90-day uptime bars per service, planned maintenance and the last two weeks' incidents. You choose which monitors appear on it and how they're grouped. Internal ones stay internal.
 - **Each monitor's page** has a 24-hour response time chart with outages shaded, uptime for 24 hours, 7 and 30 days, average and 95th-percentile response, incidents and the latest checks.
@@ -100,11 +100,11 @@ tools/         demo data, the Pages snapshot, hash-password, the Docker smoke te
 
 ## Tests
 
-`npm test` runs 61 tests with Node's built-in test runner:
+`npm test` runs 66 tests with Node's built-in test runner:
 
 - the state machine: retries, recovery, incidents starting at the first failure, maintenance, certificate warnings once a day
 - roll-ups, uptime, percentiles and the 90-day bars, including time-zone day boundaries and weekly maintenance across midnight
-- real HTTP and TCP checks against local servers: status ranges, keywords, redirects, timeouts, refused connections; and DNS lookups that fail cleanly
+- real HTTP and TCP checks against local servers: status ranges, keywords, redirects, timeouts (including a server that drips a byte at a time), endless responses, refused connections; and DNS lookups that fail cleanly
 - the store contract, against both stores
 - the scheduler and alerts: retries on 5xx, none on 4xx, signatures
 - the web app over real HTTP: login, a fresh session at login, tampered cookies, CSRF (missing, forged and from another session), open redirects, escaping, the API token, the status page hiding private monitors, path traversal, and the login throttle
